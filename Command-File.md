@@ -5,7 +5,8 @@ The format of the command file is simple: A command is like a code body, but wit
 ```
 commandname {
 	//Command info here
-}```
+}
+```
 
 This is the basic structure of it. If you want to create child commands, you can do so like this:
 
@@ -15,7 +16,8 @@ basecommand {
 	childcommand {
 		//Child command info here
 	}
-}```
+}
+```
 
 The resulting commands created from this structure would be `/basecommand` and `/basecommand childcommand`.
 
