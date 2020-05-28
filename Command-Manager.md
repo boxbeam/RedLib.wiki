@@ -1,0 +1,1 @@
+The Command Manager is perhaps the most useful part of RedLib. It allows you to simplify commands, and handles virtually everything for you. All you have to do is write and register a command file in a very easy-to-understand format, and the Command Manager will take it from there!
