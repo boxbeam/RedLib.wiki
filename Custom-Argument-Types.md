@@ -48,3 +48,5 @@ public void worldSpawn(Player player, World world) {
 ```
 
 This saves you from having to convert from String to other types every time you write another command.
+
+An `ArgType` for `Player` pre-made with tab completion is included at `ArgType.playerType` if you need it.
