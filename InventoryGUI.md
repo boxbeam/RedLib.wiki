@@ -26,4 +26,4 @@ If you want players to be able to access certain slots of the inventory to place
 
 You can also add a listener for when an open slot is clicked with `setOnClickOpenSlot`, or manually destroy the InventoryGUI with `destroy()`.
 
-InventoryGUi is fairly basic and minimal, but covers almost every use case.
+InventoryGUi is fairly basic and minimal, but covers almost every common use case.
