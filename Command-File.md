@@ -28,7 +28,8 @@ commandname {
 	permission command.permission.name
 	help This is a help message
 	user player
-}```
+}
+```
 
 This command will now only be runnable by players who have the permission `command.permission.name`. Its help message is `This is a help message`, and it can only be used by players.
 
@@ -40,7 +41,8 @@ commandname {
 	help This is a help message
 	user player
 	hook hookname
-}```
+}
+```
 
 Now this command will hook into an annotated method with the hook `hookname`.
 
