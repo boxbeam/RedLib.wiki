@@ -7,6 +7,8 @@ public void someCommand(CommandSender sender) {
 }
 ```
 
+You must always take a `CommandSender` as the first argument. In cases where the command is usable by players only, it is also fine to take a `Player` as the first argument.
+
 But before this will work, we need to actually register the command file. In the previous wiki page, you learned about the command file, and hooks were mentioned. You need to specify that, but you also need to parse the command file. Doing this is fairly straightforward. If you're exporting directly, your command file should be in the root directory of the project. If you're using a build system like Gradle or Maven, it should be in the respective resources folder. This will ensure it's included in the plugin jar.
 
 To register the command file, you need to fetch it from within the jar. Thankfully, Spigot provides a method to do just that: JavaPlugin#getResource(String). It's standard to name the command file `command.txt`. If you've done this, and it's in the root directory of your jar, all you have to do is this in your plugin's onEnable:
