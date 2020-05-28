@@ -21,6 +21,14 @@ basecommand {
 
 The resulting commands created from this structure would be `/basecommand` and `/basecommand childcommand`.
 
+You can add aliases to your commands separated by commas, like this:
+
+```
+name1,name2 {
+	//This command can be run with either /name1 or /name2
+}
+```
+
 Inside the command body, you put command tags. Tags specify information about the command, and it's the stuff you'd expect: Help messages, permissions, and who can use it (console/player).
 
 ```
