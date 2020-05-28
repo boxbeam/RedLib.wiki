@@ -1,1 +1,5 @@
 Welcome to the RedLib wiki! Here, you can find details on everything RedLib does and how to use it effectively. RedLib is intended only for developers, and has virtually no in-game functionality aside from a few developer tools.
+
+[Command Manager](https://github.com/Redempt/RedLib/wiki/Command-Manager)
+
+[Multi-Block Structures](https://github.com/Redempt/RedLib/wiki/Multi-Block-Structures)
