@@ -24,5 +24,5 @@ new EventListener<>(plugin, EntityDeathEvent.class, (l, e) -> {
 	//Do stuff
 	//Unregister the listener
 	l.unregister();
-})
+});
 ```
