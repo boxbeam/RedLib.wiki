@@ -8,4 +8,4 @@ Here are the largest and most important parts of RedLib:
 
 [Config Manager](https://github.com/Redempt/RedLib/wiki/Config-Manager)
 
-[Custom Enchants](https://github.com/Redempt/RedLib/wiki/Custom-Enchantments)
+[Custom Enchants](https://github.com/Redempt/RedLib/wiki/Custom-Enchants)
