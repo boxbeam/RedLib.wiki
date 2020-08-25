@@ -20,6 +20,7 @@ basecommand {
 ```
 
 The resulting commands created from this structure would be `/basecommand` and `/basecommand childcommand`.
+If you have a command which has many children and you don't want them all to be shown in the help menu, you can add the `hidesub` tag to a parent command.
 
 You can add aliases to your commands separated by commas, like this:
 
