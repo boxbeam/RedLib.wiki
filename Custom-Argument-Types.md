@@ -15,6 +15,8 @@ ArgType<World> worldType = new ArgType<>("world", Bukkit::getWorld)
 	.tabStream(c -> Bukkit.getWorlds().stream().map(World::getName));
 ```
 
+Alternatively, if you want a command (not an argument type) to not be tab-completable, you can add the `notab` tag to it in the command file.
+
 Calling `tabStream`, you must pass a `Function<CommandSender, Stream<String>>` which will provide tab completions for this type. In this case, it gets the list of worlds, and maps the `Stream` to be of their names, which are Strings.
 
 Now that you've finished your `ArgType`, a whopping 2 lines of code, you're ready to register it and start using it in your commands. First, you have to add it to the CommandParser:
