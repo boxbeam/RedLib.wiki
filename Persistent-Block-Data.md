@@ -7,7 +7,7 @@ private BlockDataManager manager;
 
 @Override
 public void onEnable() {
-	manager = new BlockDataManager(this.getDataFolder().toPath().resolve("blocks.yml"));
+	manager = new BlockDataManager(this.getDataFolder().toPath().resolve("blocks.db"));
 }
 
 @Override
