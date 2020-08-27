@@ -61,7 +61,8 @@ Instead, you should use the `forEach` method:
 Results results; //Assume this variable is assigned a value
 results.forEach(r -> {
 	int i = r.get(1);
-	String s = r.get(2);
+	//Call getString if it's a String column, otherwise it could return the wrong type (if the column is STRING type but returns a value parsable to an int)
+	String s = r.getString(2);
 });
 ```
 
