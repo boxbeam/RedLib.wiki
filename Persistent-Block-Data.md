@@ -12,11 +12,11 @@ public void onEnable() {
 
 @Override
 public void onDisable() {
-	manager.save();
+	manager.saveAndClose();
 }
 ```
 
-You pass the constructor a path to the file where it will load all of its block data (in YAML). Calling `save` on the manager will save to the file, so put it in your `onDisable` or on an interval.
+You pass the constructor a path to the file where it will load all of its block data (in SQLite). Calling `saveAndClose` on the manager will save to the database and close the connection, so put it in your `onDisable`. If you want to save on an interval, you should call `save()`.
 
 Once you have a BlockDataManager, you can use one of two methods to get a `DataBlock`, which is how you attach data to blocks. The first method is `getExisting(Block)`, which will return a `DataBlock` at that block, but only if it has data attached. The second method is `getDataBlock(Block)`, which will return the existing `DataBlock` at that block, or an empty one if it does not exist.
 
