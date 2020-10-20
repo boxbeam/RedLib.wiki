@@ -2,7 +2,7 @@ As you read in the `Region` wiki page, a standard `Region` only represents a cub
 
 To start, you simply instantiate the `MultiRegion` with a list of regions to include. Calling `contains(Location)` will return whether any of its child regions contain the given `Location`. You can also add more regions to it by calling `add(Region)`. However, as you're probably thinking, this is inefficient. A human wouldn't create an optimal setup with the minimum number of regions needed to cover a given space with no overlap. And you'd be right, which is why `MultiRegion` has a method called `recalculate()`.
 
-Calling `recalculate()` on a MultiRegion is a somewhat expensive operation, but makes all other calls to it faster. It scraps all of its child regions and breaks it down into the least number of regions that covers the same area with no overlap. The lack of overlap is important, as overlap can interfere with some operations.
+Calling `recalculate()` on a MultiRegion makes all other calls to it faster. It scraps all of its child regions and breaks it down into the least number of regions that covers the same area with no overlap. The lack of overlap is important, as overlap can interfere with some operations.
 
 Just as `Region` has the `stream()` method to stream all of its blocks, so does `MultiRegion`. But calling `stream()` on a MultiRegion could result in iterating the same block multiple times if any of the child regions overlap. Other operations may also cause the `MultiRegion` to have a non-optimal layout, or not function properly, so it is recommended to call `recalculate()` after using any of the following methods:
 
