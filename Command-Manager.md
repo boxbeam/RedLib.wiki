@@ -10,4 +10,6 @@ Read these wiki pages in order, as they guide you through Command Manager and al
 
 [Custom Argument Types](https://github.com/Redempt/RedLib/wiki/Custom-Argument-Types)
 
+[Flags](https://github.com/Redempt/RedLib/wiki/Flags)
+
 [Context Providers](https://github.com/Redempt/RedLib/wiki/Context-Providers)
