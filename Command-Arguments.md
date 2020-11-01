@@ -38,7 +38,7 @@ public void doSomething(CommandSender sender, int arg) {
 
 If the user specifies an argument which is not an int, or doesn't give that argument, they will be shown the help menu. This saves time having to cast types and check for errors.
 
-The default types supported by command manager are `int`, `double`, `string`, `long`, `float`, and `boolean`. They all work the same: You take the same type in your method hook, and if the player provides an invalid value to be parsed into that type, they will be shown the help screen.
+The default types supported by command manager are `int`, `double`, `string`, `long`, `float`, `boolean`, and `player`. They all work the same: You take the same type in your method hook, and if the player provides an invalid value to be parsed into that type, they will be shown the help screen.
 
 Sometimes, however, you need more flexibility with your command's arguments. Let's talk about command argument metadata.
 
