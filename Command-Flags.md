@@ -36,3 +36,15 @@ spawn entitytype:type int:--count(1) {
 ```
 
 For this example, you'll notice that the argument flag is able to specify a default value in case the flag is not used. The ? modifier can't be used on flags, since they are always optional. If this command were run, assuming the argument type for `entitytype` is based on the EntityType enum, it would look like this: `/spawn ZOMBIE --count 50`. 50 would be passed for the parameter in the method hook, and if the flag is not used, the default value of 1 will be passed instead. Similarly to optional arguments, if no value is provided in the command and no default value is specified, it will pass null.
+
+You can also have aliases for flags, similarly to how you would define command aliases:
+
+```
+spawn entitytype:type int:--count,-c(1) {
+	help Spawns one or several entities
+	user player
+	hook spawnentity
+}
+```
+
+And now the flag can be used as `-c` or `--count`.
