@@ -82,7 +82,7 @@ In this case, if the argument isn't specified, the value will be passed as 1 ins
 Additionally, sometimes you need to take all of the remaining text into a single argument, like for a broadcast command. You can do that similarly to how you define a vararg in Java:
 
 ```
-broadcast string:message... {
+broadcast string...:message {
 	hook broadcast
 	help Broadcasts a message to the entire server
 }
@@ -90,7 +90,18 @@ broadcast string:message... {
 
 Without the `...`, a player would be shown an error if they tried to run `/broadcast a b`. Now, `"a b"` will be passed as a single String. However, an argument with `...` must be the last argument in its command.
 
-Of course, you can combine all of these modifiers: `string:message*?(hello)...`. And while only single-argument commands were covered so far, you can specify multiple command arguments separated by a space:
+Similarly, you can use `[]` to specify that the arguments should be taken and parsed individually and passed as an array rather than passed to the converter as a single string including spaces:
+
+```
+kill player[]:targets {
+	help Kills one or several players
+	hook kill
+}
+```
+
+The parameter type in the method hook for this argument should be `Player[]`. If the argument is not marked as optional, at least one value must be supplied. Otherwise, an array of length 0 will be passed if no arguments are supplied.
+
+Of course, you can combine all of these modifiers: `string...:message*?(hello)`. And while only single-argument commands were covered so far, you can specify multiple command arguments separated by a space:
 
 ```
 commandname int:arg string:arg2 {
