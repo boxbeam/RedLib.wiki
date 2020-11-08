@@ -1,4 +1,4 @@
-Sometimes the basic data types don't cut it. Sometimes you need to take a more complex type, like `Player`, or `World`, or even your own data type. Command Manager makes that easy.
+Sometimes the basic data types don't cut it. Sometimes you need to take a more complex type, like `World`, or even your own data type. Command Manager makes that easy.
 
 To start with, you have to create an `ArgType`, which tells the command manager how to convert from a String (the command argument) to another data type. Defining this is simple. Here's an example of how to create one for `World`:
 
