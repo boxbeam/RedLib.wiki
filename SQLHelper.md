@@ -67,3 +67,5 @@ results.forEach(r -> {
 ```
 
 And just like a `ResultSet`, once you're done with it, you should call `close()`. The same applies to a `SQLHelper`; calling `close()` on either of them will close the underlying object they wrap.
+
+Read about SQL Caches [here](https://github.com/Redempt/RedLib/wiki/SQL-Caches).
