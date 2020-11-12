@@ -39,6 +39,8 @@ This will update the _cached_ value for the red team, setting them to 35 points.
 
 Calling `flush()` will use update queries to update all of the cached values that have been modified. Calling `commit()` on the SQLHelper will flush all of the caches it owns.
 
+You can set a commit interval on a SQLHelper to automatically commit it every X ticks, using `sql.setCommitInterval(X)`.
+
 You can also call `clear()` on the cache to clear its cached values, but you should use this sparingly, as it will not save any of the changes that were made but not flushed.
 
 If the name of a team is changed, you'll notice that the `players` table will automatically update the foreign key. However, the cache cannot detect this change, so you'll need to call a method on the helper to fix this. Before you run the query to update the team name, you can flush and clear the specific cache entry for that team like this:
