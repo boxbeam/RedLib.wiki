@@ -1,6 +1,6 @@
 RedLib comes with a Multi-Block Structure API, which allows you to scan in multi-block structures and build them or detect their presence, among other things. To get started, you'll probably want to make your own `MultiBlockStructure`. To do this, you should first enable developer mode for RedLib. You can do this by changing `devMode` from false to true in its config.
 
-After doing this, reload or restart your server, and developer mode will be enabled, giving you access to some tools. You can then run `/struct wand` to get a multi-block structure selection tool. With this, you can right-click two corners of a structure and run `/struct export [name]`. After running this command, a file will be generated with the scan of the structure, and the command will tell you where it is.
+After doing this, reload or restart your server, and developer mode will be enabled, giving you access to some tools. You can then run `/struct tool` to get a multi-block structure selection tool. With this, you can right-click two corners of a structure and run `/struct export [name]`. After running this command, a file will be generated with the scan of the structure, and the command will tell you where it is.
 
 Note that container contents are not copied as part of the structure data. It is also not intended for especially massive sections of blocks; avoid using it for areas larger than 100x100.
 
