@@ -84,7 +84,8 @@ Another thing that's often needed is for some extra steps to be run after all th
 @ConfigPostInit
 private void postInit() {
 	//Perform post-initialization tasks here
-}```
+}
+```
 
 This will be run immediately after values are populated, before anything else happens.
 
@@ -125,6 +126,7 @@ public class Group {
 		return members;
 	}
 
-}```
+}
+```
 
 Here's what a simple, complete config-mappable object might look like. When it is loaded from config, or when an instance is inserted into a map created through the ConfigManager, the `name` field will be set to the key it's under in the configuration. Alternatively, instead of using a `String`, you can use a `ConfigurationSection` to get the section it is under. It has a post-init method, which will be called after initialization of all values is complete, and the rest is a fairly standard Java POJO. One thing that's worth noting is that there is no need for the name to be passed to the constructor. When you put this object into the map, the `name` field will be updated automatically.
