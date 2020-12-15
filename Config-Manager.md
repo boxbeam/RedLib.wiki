@@ -18,7 +18,7 @@ On its own, this really won't do anything. But it's important to note what all o
 The variables in question should be annotated with `@ConfigHook` with the value being the path to the config value they represent.
 
 ```
-@ConfigHook("delay")
+@ConfigValue("delay")
 int delay = 5;
 ```
 
@@ -29,11 +29,12 @@ If you call save() on the ConfigManager, it will save all the values currently i
 But sometimes you need to load configuration sections, too. ConfigManager can do that as well. All you have to do is write a class with a variable for each value you want to load from each entry in the config section. One example would be if you want to make a grouping system:
 
 ```
+@ConfigMappable
 public class Group {
 	
-	@ConfigHook("owner)
+	@ConfigValue("owner)
 	private UUID owner;
-	@ConfigHook("members")
+	@ConfigValue("members")
 	private List<UUID> members = ConfigManager.list(UUID.class);
 	
 	//A constructor with no arguments is required
@@ -47,12 +48,12 @@ public class Group {
 }
 ```
 
-Note the default constructor - that is needed for Config Manager to initialize the variable without passing anything to a constructor. Without it, instantiation is inaccessible.
+Note the default constructor - that is needed for Config Manager to initialize the variable without passing anything to a constructor. Without it, instantiation is inaccessible. Additionally, the `@ConfigMappable` annotation is required for this object to be considered mappable by the ConfigManager.
 
 And that's all we need, there's just one last step. In your main file again, you can add:
 
 ```
-@ConfigHook("groups.*")
+@ConfigHook("groups")
 Map<String, Group> groups = ConfigManager.map(Group.class);
 
 @Override
@@ -75,4 +76,55 @@ groups:
 		- member2-UUID
 ```
 
-You may also notice that a converter for `UUID` was added. This is because the Group class stores the owner's and members' UUIDs, which isn't a data type YAML lets you store directly. All that's needed is to give it the class, as well as a method to convert it from a string, then back to a string. This can work for any data type as long as you give it the converter. It also works for lists of types other than those supported, in a manner similar to config maps. You may notice that, in the Group class, the `members` variable is instantiated with `ConfigManager.list(UUID.class)`. Similarly to`ConfigManager.map`, this will create a special type of `List` that tells `ConfigManager` how to load data into it and allows it to use custom types.
+You may also notice that a converter for `UUID` was added. This is because the Group class stores the owner's and members' UUIDs, which isn't a data type YAML lets you store directly. All that's needed is to give it the class, as well as a method to convert it from a string, then back to a string. This can work for any data type as long as you give it the converter. It also works for lists of types other than those supported, in a manner similar to config maps. You may notice that, in the Group class, the `members` variable is instantiated with `ConfigManager.list(UUID.class)`. Similarly to`ConfigManager.map`, this will create a special type of `List` that tells `ConfigManager` how to load data into it and allows it to use custom types, including config-mappable objects.
+
+Another thing that's often needed is for some extra steps to be run after all the data has been inserted into a config-mappable object. This can be achieved with the `@ConfigPostInit` flag, which goes over a method which will be run after all the values for that object are loaded from config:
+
+```
+@ConfigPostInit
+private void postInit() {
+	//Perform post-initialization tasks here
+}```
+
+This will be run immediately after values are populated, before anything else happens.
+
+For config-mappable objects being stored in a map created through `ConfigManager.map`, you can also use an annotation to get the key the object is under:
+
+
+```
+@ConfigMappable
+public class Group {
+	
+	@ConfigPath
+	private String name;
+	@ConfigValue("owner")
+	private UUID owner;
+	@ConfigValue("members")
+	private List<UUID> members = ConfigManager.list(UUID.class);
+	
+	private Group() {}
+
+	public Group(UUID owner) {
+		this.owner = owner;
+	}
+
+	@ConfigPostInit
+	private void postInit() {
+		//Post-initialization 
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public UUID getOwner() {
+		return owner;
+	}
+
+	public List<UUID> getMembers() {
+		return members;
+	}
+
+}```
+
+Here's what a simple, complete config-mappable object might look like. When it is loaded from config, or when an instance is inserted into a map created through the ConfigManager, the `name` field will be set to the key it's under in the configuration. Alternatively, instead of using a `String`, you can use a `ConfigurationSection` to get the section it is under. It has a post-init method, which will be called after initialization of all values is complete, and the rest is a fairly standard Java POJO. One thing that's worth noting is that there is no need for the name to be passed to the constructor. When you put this object into the map, the `name` field will be updated automatically.
