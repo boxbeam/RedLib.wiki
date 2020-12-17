@@ -22,7 +22,7 @@ The variables in question should be annotated with `@ConfigValue` with the value
 int delay = 5;
 ```
 
-When `register()` is called, it will find this variable. The "delay" in the ConfigHook annotation specifies that the path to the value in the config is `delay`. Notice that it has an initialized value of 5, meaning that when saveDefaults() is called, if there isn't a value with the path delay in the config, it will be set to 5 and saved. When load() is called, it will load whatever value is in the config at the path delay into your variable. It works for all types supported by Spigot's YAML parser, including string lists and ItemStacks.
+When `register()` is called, it will find this variable. The "delay" in the ConfigValue annotation specifies that the path to the value in the config is `delay`. Notice that it has an initialized value of 5, meaning that when saveDefaults() is called, if there isn't a value with the path delay in the config, it will be set to 5 and saved. When load() is called, it will load whatever value is in the config at the path delay into your variable. It works for all types supported by Spigot's YAML parser, including string lists and ItemStacks.
 
 If you call save() on the ConfigManager, it will save all the values currently in your variables to config.
 
@@ -53,7 +53,7 @@ Note the default constructor - that is needed for Config Manager to initialize t
 And that's all we need, there's just one last step. In your main file again, you can add:
 
 ```
-@ConfigHook("groups")
+@ConfigValue("groups")
 Map<String, Group> groups = ConfigManager.map(Group.class);
 
 @Override
