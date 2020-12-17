@@ -5,7 +5,7 @@ Similarly to Command Manager, Config Manager uses annotations to hook into your 
 In your main plugin class, you can put the following code:
 
 ```
-private static ConfigManager config;
+private ConfigManager config;
 
 @Override
 public void onEnable() {
