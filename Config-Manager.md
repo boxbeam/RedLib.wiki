@@ -13,9 +13,9 @@ public void onEnable() {
 }
 ```
 
-On its own, this really won't do anything. But it's important to note what all of these method calls mean, because they'll become relevant the moment we add a config value field. Instantiating the ConfigManager with a plugin as an argument just instantiates it for the default config, config.yml in your plugin's data folder. Calling register(this) registers your plugin's config hooks, meaning that's where the data will be loaded to and saved from. Calling saveDefaults() means that any values initialized in the hooked variables will be saved into the config. load() then loads all the data from config into the variables.
+On its own, this really won't do anything. But it's important to note what all of these method calls mean, because they'll become relevant the moment we add a config field. Instantiating the ConfigManager with a plugin as an argument just instantiates it for the default config, config.yml in your plugin's data folder. Calling register(this) registers your plugin's config fields, meaning that's where the data will be loaded to and saved from. Calling saveDefaults() means that any values initialized in the hooked variables will be saved into the config. load() then loads all the data from config into the variables.
 
-The variables in question should be annotated with `@ConfigHook` with the value being the path to the config value they represent.
+The variables in question should be annotated with `@ConfigValue` with the value being the path to the config value they represent.
 
 ```
 @ConfigValue("delay")
