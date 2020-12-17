@@ -65,7 +65,7 @@ public void onEnable() {
 
 Calling `ConfigManager.map` creates a `ConfigMap`, which extends `HashMap<String, T>` with `T` being the type of the class you give it. This will tell `ConfigManager` how to load data into the objects stored in the map.
 
-Putting .* at the end is required, as it specifies that this will use the whole config section. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
+Using `ConfigManager.map` on a type annotated with `@ConfigMappable` indicates that the entire configuration section at the given path should be loaded, with each entry being mapped to a config-mappable object. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
 
 ```
 groups:
