@@ -2,7 +2,7 @@ Sometimes a command needs more context than just the arguments the player passed
 
 Similarly to `ArgType`, you can create a `ContextProvider` which will provide that context and send an error message if it's not available. Let's assume you need to get the team the player is on, and you have a `Team` class already made:
 
-```
+```java
 ContextProvider<Team> teamProvider = new ContextProvider<>("team",
 	ChatColor.RED + "You are not on a team!",
 	Team::getTeam);
@@ -10,7 +10,7 @@ ContextProvider<Team> teamProvider = new ContextProvider<>("team",
 
 The first argument there is the name of the context provider. The second is the error message that will be shown to players if the `ContextProvider` returns null, and the third is a `Function<Player, T>` with `T` being the type being provided. Note that it takes a `Player`, meaning commands that use context providers may only be run by players. Now that you've created a `ContextProvider`, you have to register it with the `CommandParser`, just like `ArgType`:
 
-```
+```java
 new CommandParser(this.getResource("command.txt"))
 	.setContextProviders(teamProvider)
 	.parse().register("prefix", this);
@@ -29,7 +29,7 @@ tchat string:message... {
 
 After specifying it in the command file, you can take it as an argument in your command hook:
 
-```
+```java
 @CommandHook("tchat")
 public void teamChat(Player sender, String message, Team team) {
 	team.broadcast(sender.getName() + ": " + message);
@@ -53,6 +53,6 @@ Now, the command manager will ensure that the `Team` context provider doesn't re
 
 A helpful method for creating `ContextProvider`s which are mainly intended for assertion is `ContextProvider.assertProvider`. It takes a name and a `Predicate<Player>`, and spits out a `ContextProvider<Player, Boolean>` which will return true if the condition passes, and null otherwise. If you wanted to ensure a player is above Y=100 when running your command, you could create a `ContextProvider` like this:
 
-```
+```java
 ContextProvider.assertProvider("altitude", p -> p.getLocation().getY() > 100);
 ```
