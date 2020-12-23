@@ -2,7 +2,7 @@ One thing everybody knows about SQL is that it's slow. Caching is the obvious so
 
 SQLCache is the simple solution for caching individual values in singular columns in your tables. Let's say you have tables with this schema:
 
-```
+```java
 CREATE TABLE teams (name STRING PRIMARY KEY, points INT);
 CREATE TABLE players (id STRING PRIMARY KEY, team STRING, FOREIGN KEY (team) REFERENCES teams(name) ON UPDATE CASCADE ON DELETE CASCADE);
 ```
@@ -11,7 +11,7 @@ This is a simple table layout for a team system where players are on teams, and 
 
 Firstly, you want to be able to check how many points a team has. To handle that, you should first create your SQLHelper. In this example, let's assume it has already been created and is called `sql`. Next, use it to create a SQLCache:
 
-```
+```java
 SQLCache pointsCache = sql.createCache("teams", "points", "name");
 ```
 
@@ -19,7 +19,7 @@ The first parameter you pass it is the name of the table. The second parameter i
 
 Now you want to be able to get the number of points a team has. The cache makes this incredibly simple. Say you want to get how many points the team named "red" has:
 
-```
+```java
 int points = pointsCache.select("red");
 ```
 
@@ -29,7 +29,7 @@ Note that this will return null and cause a NullPointerException if the associat
 
 If you want to update the value, it's equally easy:
 
-```
+```java
 pointsCache.update(35, "red");
 ```
 
@@ -45,7 +45,7 @@ You can also call `clear()` on the cache to clear its cached values, but you sho
 
 If the name of a team is changed, you'll notice that the `players` table will automatically update the foreign key. However, the cache cannot detect this change, so you'll need to call a method on the helper to fix this. Before you run the query to update the team name, you can flush and clear the specific cache entry for that team like this:
 
-```
+```java
 sql.flushAndRemoveFromMatchingCaches("*.name|team", "red");
 ```
 
