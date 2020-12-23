@@ -4,13 +4,13 @@ The basic premise of a GUI is almost always the same in Minecraft: You have an i
 
 To create an InventoryGUI, all you have to do is call its constructor, passing an Inventory to it:
 
-```
+```java
 InventoryGUI gui = new InventoryGUI(Bukkit.createInventory(null, 27, "Name"));
 ```
 
 Without needing any calls made to it, this InventoryGUI will now prevent players from modifying its contents in any way. If you want to add a button, you can easily do that. All you have to do is instantiate an `ItemButton`:
 
-```
+```java
 ItemButton button = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK)
 	.setName("Click me!"), e -> {
 	e.getPlayer().sendMessage("You clicked me!");
