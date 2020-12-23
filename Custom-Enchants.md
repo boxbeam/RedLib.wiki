@@ -2,7 +2,7 @@ Plugins will often find themselves wanting to add more functionality to tools. I
 
 To start, you need to make a class which extends `CustomEnchant`. Here's an example of how you can write a custom enchantment that would just say "hi" to a player when they break a block with an item enchanted with it.
 
-```
+```java
 public class TestEnchant extends CustomEnchant {
 
 	public TestEnchant() {
@@ -23,7 +23,7 @@ Optionally, a second listener lambda can be passed for when the enchant is deact
 
 Once you've written the class defining the metadata and behavior of your custom enchantment, you can easily register and load it. You do this through the `EnchantRegistry` class. In your onEnable, you can do this:
 
-```
+```java
 @Override
 public void onEnable() {
 	new EnchantRegistry(this).registerAll(this);
@@ -36,7 +36,7 @@ When creating an EnchantRegistry, you can pass it a `Function<CustomEnchant<?>, 
 
 After you've created an `EnchantRegistry` associated with your plugin, you can get it at any time with `EnchantRegistry.get(Plugin)`. You can use the `EnchantRegistry` to fetch enchantments you've created, and then apply them to items or test for their presence. Every enchantment has both a name and an ID, where the ID is just the lowercase name with underscores instead of spaces. The ID is auto-generated. For example, if your enchant's name is `Test Name`, the ID will be `test_name`. You can use `EnchantRegistry.getByName(String)` to fetch a custom enchant from the registry by its name _or_ ID. With that, you can apply it to an item:
 
-```
+```java
 ItemStack item; //Assume this is a valid item
 CustomEnchant ench = EnchantRegistry.get(this).getByName("test");
 item = ench.apply(item, 1);
@@ -52,7 +52,7 @@ There is also a special method to get all of the custom enchantments applied to 
 
 In case you want an enchantment which triggers on an event that doesn't have a trigger built into RedLib, you can make your own EnchantTrigger:
 
-```
+```java
 public class BlockDropTrigger implements EnchantTrigger {
 	
 	public static final BlockDropTrigger BLOCK_DROP_TRIGGER = new BlockDropTrigger();
