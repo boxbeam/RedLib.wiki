@@ -11,7 +11,7 @@ commandname string:argname {
 
 This command takes a string argument whose name is `argname`. If a user runs this command without specifying the argument, they will be shown the command's help page. Now that you've added an argument to your command, however, you need to take that argument in your method hook:
 
-```
+```java
 @CommandHook("hookname")
 public void doSomething(CommandSender sender, String arg) {
 	//Do stuff
@@ -29,7 +29,7 @@ commandname int:arg {
 
 Now, in your command hook, you would simply take an `int` instead of `String`:
 
-```
+```java
 @CommandHook("hookname")
 public void doSomething(CommandSender sender, int arg) {
 	//Do stuff
@@ -112,7 +112,7 @@ commandname int:arg string:arg2 {
 
 The hook method for this command would look like this:
 
-```
+```java
 @CommandHook("hookname")
 public void doSomething(CommandSender sender, int number, String text) {
 	//Do stuff
