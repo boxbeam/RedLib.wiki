@@ -11,7 +11,7 @@ flightDisabled: &aFlight disabled!
 
 Color codes are stored the same way most plugins accept them: Using `&` instead of the section symbol Minecraft uses. Messages files should be stored in the resources of a jar - If you are exporting manually, put it in the root project directory. If you are using a build system like Gradle or Maven, put it in the respective resources folder. Once you have your messages file - whose conventional name is `messages.txt` - you can simply load it with a single call.
 
-```
+```java
 @Override
 public void onEnable() {
 	Messages.load(this);
