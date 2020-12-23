@@ -12,7 +12,7 @@ teleport --silent player:player {
 
 This is an example of a boolean flag. Its type is `boolean`, but it is implied and omitted, so this is functionally identical to `boolean:--silent`. The method hook for this command would look like this:
 
-```
+```java
 @CommandHook("teleport")
 public void teleport(Player sender, boolean silent, Player target) {
 	sender.teleport(target);
