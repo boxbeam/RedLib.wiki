@@ -4,7 +4,7 @@ Similarly to Command Manager, Config Manager uses annotations to hook into your 
 
 In your main plugin class, you can put the following code:
 
-```
+```java
 private ConfigManager config;
 
 @Override
@@ -17,7 +17,7 @@ On its own, this really won't do anything. But it's important to note what all o
 
 The variables in question should be annotated with `@ConfigValue` with the value being the path to the config value they represent.
 
-```
+```java
 @ConfigValue("delay")
 int delay = 5;
 ```
@@ -28,7 +28,7 @@ If you call save() on the ConfigManager, it will save all the values currently i
 
 But sometimes you need to load configuration sections, too. ConfigManager can do that as well. All you have to do is write a class with a variable for each value you want to load from each entry in the config section. One example would be if you want to make a grouping system:
 
-```
+```java
 @ConfigMappable
 public class Group {
 	
@@ -52,7 +52,7 @@ Note the default constructor - that is needed for Config Manager to initialize t
 
 And that's all we need, there's just one last step. In your main file again, you can add:
 
-```
+```java
 @ConfigValue("groups")
 Map<String, Group> groups = ConfigManager.map(Group.class);
 
@@ -67,7 +67,7 @@ Calling `ConfigManager.map` creates a `ConfigMap`, which extends `HashMap<String
 
 Using `ConfigManager.map` on a type annotated with `@ConfigMappable` indicates that the entire configuration section at the given path should be loaded, with each entry being mapped to a config-mappable object. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
 
-```
+```java
 groups:
 	a:
 		owner: UUID-here
@@ -80,7 +80,7 @@ You may also notice that a converter for `UUID` was added. This is because the G
 
 Another thing that's often needed is for some extra steps to be run after all the data has been inserted into a config-mappable object. This can be achieved with the `@ConfigPostInit` flag, which goes over a method which will be run after all the values for that object are loaded from config:
 
-```
+```java
 @ConfigPostInit
 private void postInit() {
 	//Perform post-initialization tasks here
@@ -92,7 +92,7 @@ This will be run immediately after values are populated, before anything else ha
 For config-mappable objects being stored in a map created through `ConfigManager.map`, you can also use an annotation to get the key the object is under:
 
 
-```
+```java
 @ConfigMappable
 public class Group {
 	
