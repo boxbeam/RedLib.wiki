@@ -2,7 +2,7 @@ Sometimes the basic data types don't cut it. Sometimes you need to take a more c
 
 To start with, you have to create an `ArgType`, which tells the command manager how to convert from a String (the command argument) to another data type. Defining this is simple. Here's an example of how to create one for `World`:
 
-```
+```java
 ArgType<World> worldType = new ArgType<>("world", Bukkit::getWorld);
 ```
 
@@ -10,7 +10,7 @@ ArgType<World> worldType = new ArgType<>("world", Bukkit::getWorld);
 
 Optionally, you can also give your argument type tab completion. For `World`, it would look like this:
 
-```
+```java
 ArgType<World> worldType = new ArgType<>("world", Bukkit::getWorld)
 	.tabStream(c -> Bukkit.getWorlds().stream().map(World::getName));
 ```
@@ -21,7 +21,7 @@ Calling `tabStream`, you must pass a `Function<CommandSender, Stream<String>>` w
 
 Now that you've finished your `ArgType`, a whopping 2 lines of code, you're ready to register it and start using it in your commands. First, you have to add it to the CommandParser:
 
-```
+```java
 new CommandParser(this.getResource("command.txt"))
 	.setArgTypes(worldType)
 	.parse().register("prefix", this);
@@ -42,7 +42,7 @@ Since we created our `ArgType` with the name `world`, that's what we give as the
 
 Now your command hook method would look like this:
 
-```
+```java
 @CommandHook("worldspawn")
 public void worldSpawn(Player player, World world) {
 	player.teleport(world.getSpawnLocation());
