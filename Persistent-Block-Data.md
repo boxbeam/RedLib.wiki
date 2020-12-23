@@ -2,7 +2,7 @@ The API Spigot has for attaching data to blocks is, while useful, incomplete. Re
 
 Using this API is incredibly simple. All you have to do is instantiate a `BlockDataManager`.
 
-```
+```java
 private BlockDataManager manager;
 
 @Override
@@ -22,7 +22,7 @@ Once you have a BlockDataManager, you can use one of two methods to get a `DataB
 
 With a `DataBlock`, you can attach data easily. Let's say you want to make a battery:
 
-```
+```java
 Block block; //Assume this value is initialized
 DataBlock db = manager.getDataBlock(block);
 db.set("charge", 100);
@@ -30,7 +30,7 @@ db.set("charge", 100);
 
 This will set the `charge` value to 100. At any point later, you can check the value of this field like this:
 
-```
+```java
 DataBlock db = manager.getExisting(block);
 if (db != null) {
 	int charge = db.getInt("charge");
