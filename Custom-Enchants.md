@@ -1,25 +1,25 @@
 Plugins will often find themselves wanting to add more functionality to tools. In most cases, this functionality is custom enchantments (though sometimes it's not). Whether it's explicitly enchantments or not, the Custom Enchantments library makes it easier than ever to create custom functionality for tools and armor.
 
-To start, you need to make a class which extends `CustomEnchant<T>`. `<T>` is the type of Event the enchantment is activated by. Here's an example of how you can write a custom enchantment that would just say "hi" to a player when they break a block with an item enchanted with it.
+To start, you need to make a class which extends `CustomEnchant`. Here's an example of how you can write a custom enchantment that would just say "hi" to a player when they break a block with an item enchanted with it.
 
 ```
-public class TestEnchant extends CustomEnchant<BlockBreakEvent> {
+public class TestEnchant extends CustomEnchant {
 
 	public TestEnchant() {
-		super("Test", 1, EnchantTrigger.MINE_BLOCK);
-	}
-
-	@Override
-	public void activate(BlockBreakEvent e, int level) {
-		e.getPlayer().sendMessage("Hi");
+		super("Test", 1);
+		addTrigger(EnchantTrigger.MINE_BLOCK, (event, level) -> {
+			event.getPlayer().sendMessage("You mined a block!");
+		});
 	}
 
 }
 ```
 
-The most important thing to note is the call to the super constructor here. It gives 3 important pieces of information: The name of the enchantment, the max level, and the enchantment trigger.
+The most important thing to note is the call to the super constructor here. It gives 2 important pieces of information: The name of the enchantment and the max level. After this, we call `addTrigger`, which adds a trigger that will activate the enchantment, and a lambda to be called when the event is fired.
 
-The EnchantTrigger is what will call `activate` in your code when a certain thing happens. The `MINE_BLOCK` trigger will call `activate` when a player mines a block holding a pickaxe that has your custom enchant on it.
+The EnchantTrigger is what will call the lambda when a certain thing happens. The `MINE_BLOCK` trigger will call `activate` when a player mines a block holding a pickaxe that has your custom enchant on it.
+
+Optionally, a second listener lambda can be passed for when the enchant is deactivated. This is only called for certain triggers, such as `EnchantTrigger.EQUIP_ARMOR` or `EnchantTrigger.HOLD_ITEM`. For these triggers, the first lambda, `activate`, is called when the enchanted armor is equipped or item held, respectively. The second lambda, `deactivate`, is called when the enchanted armor is unequipped or item no longer held, respectively.
 
 Once you've written the class defining the metadata and behavior of your custom enchantment, you can easily register and load it. You do this through the `EnchantRegistry` class. In your onEnable, you can do this:
 
@@ -38,7 +38,7 @@ After you've created an `EnchantRegistry` associated with your plugin, you can g
 
 ```
 ItemStack item; //Assume this is a valid item
-CustomEnchant<?> ench = EnchantRegistry.get(this).getByName("test");
+CustomEnchant ench = EnchantRegistry.get(this).getByName("test");
 item = ench.apply(item, 1);
 ```
 
@@ -53,21 +53,15 @@ There is also a special method to get all of the custom enchantments applied to 
 In case you want an enchantment which triggers on an event that doesn't have a trigger built into RedLib, you can make your own EnchantTrigger:
 
 ```
-public class BlockDropTrigger implements EnchantTrigger<BlockDropItemEvent> {
+public class BlockDropTrigger implements EnchantTrigger {
 	
 	public static final BlockDropTrigger BLOCK_DROP_TRIGGER = new BlockDropTrigger();
 	
 	private BlockDropTrigger() {}
 	
 	@Override
-	public void register(CustomEnchant<BlockDropItemEvent> ench) {
-		new EventListener<>(ench.getRegistry().getPlugin(), BlockDropItemEvent.class, EventPriority.LOW, e -> {
-			ItemStack item = e.getPlayer().getInventory().getItemInMainHand();
-			int level = ench.getLevel(item);
-			if (level > 0) {
-				ench.activate(e, level);
-			}
-		});
+	public void register() {
+		addListener(BlockDropItemEvent.class, e -> new EventItems(e, e.getPlayer().getInventory().getItemInMainHand()));
 	}
 	
 	@Override
@@ -78,8 +72,8 @@ public class BlockDropTrigger implements EnchantTrigger<BlockDropItemEvent> {
 }
 ```
 
-The `register` method's purpose is to register a listener to handle an enchantment which uses this trigger, and is called when the enchantment is registered into an `EnchantRegistry`. All it has to do is create a listener, determine if the enchantment is applied to the relevant item, and call `activate` with the level if it is.
+The `register` method's purpose is to register any needed listeners which will tell RedLib what items are relevant to the event. You can pass a single item if only one item is relevant, or a "before" and "after" item if the enchantment needs to be activated when something happens and deactivated when something else happens. You can also pass arrays of items instead of individual items for these, in the case that the player's armor or some other set of items is related to the event.
 
 `defaultAppliesTo` determines the item types that enchantments using this trigger can be expected to apply to. For example, an enchantment using the `MINE_BLOCK` trigger is most likely going to be applied to pickaxes.
 
-This behavior can also be defined explicitly in the enchantment class, though, by overriding `appliesTo`. You can also set up incompatibilities by overriding `getIncompatible`. There is one last method that can be optionally overridden, and is only used in certain cases, called `deactivate`. Currently, this is only called for enchantments using the trigger `EQUIP_ARMOR`, and is called when a player unequips a piece of armor with the enchantment on it. You can also override the `getDisplayName` method, though it is recommended to use the namer rather than doing this.
+This behavior can also be defined explicitly in the enchantment class, though, by overriding `appliesTo`. This method is protected by default because it is used to generate an EnumSet for faster access, so to check if a CustomEnchant can be applied to a Material, use `canApply(Material)`. You can also set up incompatibilities with other CustomEnchants by overriding `getIncompatible`. Currently, this is only called for enchantments using the trigger `EQUIP_ARMOR`, and is called when a player unequips a piece of armor with the enchantment on it. You can also override the `getDisplayName` method, though it is recommended to use the namer rather than doing this.
