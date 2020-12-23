@@ -1,6 +1,6 @@
 Command Hooks are the methods in your code which are called when your command is run and all of its conditions are satisfied. The basic concept is very simple: You annotate a method with `@CommandHook("hooknamehere")`, and when the command is run, that method will be called. In general, hook methods should look like this:
 
-```
+```java
 @CommandHook("hooknamehere")
 public void someCommand(CommandSender sender) {
 	//Do stuff
@@ -13,7 +13,7 @@ But before this will work, we need to actually register the command file. In the
 
 To register the command file, you need to fetch it from within the jar. Thankfully, Spigot provides a method to do just that: JavaPlugin#getResource(String). It's standard to name the command file `command.txt`. If you've done this, and it's in the root directory of your jar, all you have to do is this in your plugin's onEnable:
 
-```
+```java
 @Override
 public void onEnable() {
 	new CommandParser(this.getResource("command.txt")).parse().register("prefix", this);
