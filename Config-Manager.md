@@ -32,7 +32,7 @@ But sometimes you need to load configuration sections, too. ConfigManager can do
 @ConfigMappable
 public class Group {
 	
-	@ConfigValue("owner)
+	@ConfigValue("owner")
 	private UUID owner;
 	@ConfigValue("members")
 	private List<UUID> members = ConfigManager.list(UUID.class);
