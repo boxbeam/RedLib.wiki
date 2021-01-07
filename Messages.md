@@ -23,3 +23,20 @@ Calling `Messages.load(Plugin)` will assume that the resource exists within the 
 Once loaded, `Messages` will remember which messages belong to which plugin. If you later call `Messages.msg("messageNameHere")`, it will automatically determine the owning plugin of the calling class, and return the message for your plugin. Color codes are automatically converted when the message is retrieved.
 
 When messages are loaded for the first time, they are copied to a file called `messages.txt` by default in your plugin's data folder. Every time they are loaded, `Messages` will ensure that all needed messages are present. This is useful for plugins which add new messages between versions, as any missing ones will simply be copied from the internal plugin resource to the file in the data folder. Messages in the file are prioritized, and ones from the internal resource will only replace them if they are absent.
+
+Messages can also be integrated to make configurable help messages for your commands, as specified in your command file. To do this, simply pass the Messages to the constructor for CommandParser - `new CommandParser(InputStream, Messages)`. If you do this, you may use the `helpmsg` tag to specify the name of a configurable message from your messages file rather than literal text. Example:
+
+messages.txt:
+```
+helpExample: This is an example help message!
+```
+
+command.txt:
+```
+example {
+	hook example
+	helpmsg helpExample
+}
+```
+
+The message shown in the help menu will be `This is an example help message!`, or whatever the user has configured it to be.
