@@ -55,4 +55,14 @@ commandname {
 
 Now this command will hook into an annotated method with the hook `hookname`.
 
+Every command created in the command file automatically has an implicit subcommand called `help`, for showing the help message of its parent. To disable this, you can use the `nohelp` flag, which may be helpful for commands which send messages:
+
+```
+reply string...:message {
+	nohelp
+	hook reply
+	user player
+}
+```
+
 That's all for the extremely basic functionality of command manager. Continue reading about Command Hooks from here.
