@@ -1,6 +1,8 @@
-There are many times where you need to do various things regarding a region in the world. Whether that's detecting whether a player has entered a region, iterating over the blocks in a region, or checking for certain conditions, `Region` covers almost every use case.
+There are many times where you need to do various things regarding a region in the world. Whether that's detecting whether a player has entered a region, iterating over the blocks in a region, or checking for certain conditions, `CuboidRegion` covers almost every use case.
 
-The basic class, `Region`, represents a cuboid region within a world. You can instantiate it by simply passing two locations to the constructor: `new Region(start, end);`. Once you've constructed it, you can check if a `Location` is inside it by calling `contains(Location)`. You can stream all of the blocks in the `Region` by calling `region.stream()`.
+The basic class, `CuboidRegion`, represents a cuboid region within a world. You can instantiate it by simply passing two locations to the constructor: `new CuboidRegion(start, end);`. Once you've constructed it, you can check if a `Location` is inside it by calling `contains(Location)`. You can stream all of the blocks in the `CuboidRegion` by calling `region.stream()`.
+
+There is also `SpheroidRegion` for cases where you need a sphere or spheroid rather than a cuboid.
 
 If you need to resize or move the `Region`, you can do so with `expand` and `move`. `expand(BlockFace, double)` is probably the easiest-to-use of all the expand methods, as it's fairly self-explanatory. The `Region` will be expanded by the given amount in the given direction. If a negative amount is given, it will be retracted in that direction. `move(int, int, int)` and `move(Vector)` will simply move the `Region` over a given amount.
 
