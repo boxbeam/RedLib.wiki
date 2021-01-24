@@ -50,3 +50,18 @@ public void worldSpawn(Player player, World world) {
 ```
 
 This saves you from having to convert from String to other types every time you write another command.
+
+Additionally, if your custom type is an enum or you have a `Map<String, T>` for your type, you can do it even more simply:
+
+```java
+ArgType<Material> materialType = ArgType.of("material", Material.class);
+```
+
+Using this will create an ArgType named `material` for the `Material` enum, and it will already have tab completions.
+
+```java
+Map<String, Team> teamMap = new HashMap<>(); //Assume values are already populated in this map
+ArgType<Team> teamType = ArgType.of("team", teamMap);
+```
+
+Similarly, you can pass a `Map<String, T>` and it will create an ArgType with tab completion for that as well.
