@@ -11,7 +11,7 @@ ContextProvider<Team> teamProvider = new ContextProvider<>("team",
 The first argument there is the name of the context provider. The second is the error message that will be shown to players if the `ContextProvider` returns null, and the third is a `Function<Player, T>` with `T` being the type being provided. Note that it takes a `Player`, meaning commands that use context providers may only be run by players. Now that you've created a `ContextProvider`, you have to register it with the `CommandParser`, just like `ArgType`:
 
 ```java
-new CommandParser(this.getResource("command.txt"))
+new CommandParser(this.getResource("command.rdcml"))
 	.setContextProviders(teamProvider)
 	.parse().register("prefix", this);
 ```
