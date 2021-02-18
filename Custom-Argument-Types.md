@@ -22,7 +22,7 @@ Calling `tabStream`, you must pass a `Function<CommandSender, Stream<String>>` w
 Now that you've finished your `ArgType`, a whopping 2 lines of code, you're ready to register it and start using it in your commands. First, you have to add it to the CommandParser:
 
 ```java
-new CommandParser(this.getResource("command.txt"))
+new CommandParser(this.getResource("command.rdcml"))
 	.setArgTypes(worldType)
 	.parse().register("prefix", this);
 ```
