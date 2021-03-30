@@ -13,3 +13,5 @@ Read these wiki pages in order, as they guide you through Command Manager and al
 [Command Flags](https://github.com/Redempt/RedLib/wiki/Command-Flags)
 
 [Context Providers](https://github.com/Redempt/RedLib/wiki/Context-Providers)
+
+[Argument Subtypes](https://github.com/Redempt/RedLib/wiki/Argument-Subtypes)
