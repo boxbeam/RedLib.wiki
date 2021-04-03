@@ -65,7 +65,19 @@ public void onEnable() {
 
 Calling `ConfigManager.map` creates a `ConfigMap`, which extends `HashMap<String, T>` with `T` being the type of the class you give it. This will tell `ConfigManager` how to load data into the objects stored in the map.
 
-Using `ConfigManager.map` on a type annotated with `@ConfigMappable` indicates that the entire configuration section at the given path should be loaded, with each entry being mapped to a config-mappable object. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
+You can also map to other types as the key if they have associated converters, and you can map to plain types or other string-converted types. For example, you could map Materials to Integer like this:
+
+```java
+@ConfigValue("value")
+private Map<Material, Integer> value = ConfigManager.map(Material.class, Integer.class);
+
+@Override
+public void onEnable() {
+	new ConfigManager(this).addConverter(Material.class, Material::fromString, Material::toString).register(this).saveDefaults().load();
+}
+```
+
+Using `ConfigManager.map` on a type annotated with `@ConfigMappable` indicates that the entire configuration section at the given path should be loaded, with each entry being mapped to a config-mappable object where applicable. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
 
 ```java
 groups:
