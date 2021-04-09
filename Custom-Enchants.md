@@ -53,7 +53,7 @@ There is also a special method to get all of the custom enchantments applied to 
 In case you want an enchantment which triggers on an event that doesn't have a trigger built into RedLib, you can make your own EnchantTrigger:
 
 ```java
-public class BlockDropTrigger implements EnchantTrigger {
+public class BlockDropTrigger extends EnchantTrigger<BlockDropItemEvent> {
 	
 	public static final BlockDropTrigger BLOCK_DROP_TRIGGER = new BlockDropTrigger();
 	
