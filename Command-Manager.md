@@ -15,3 +15,5 @@ Read these wiki pages in order, as they guide you through Command Manager and al
 [Context Providers](https://github.com/Redempt/RedLib/wiki/Context-Providers)
 
 [Argument Subtypes](https://github.com/Redempt/RedLib/wiki/Argument-Subtypes)
+
+[Post Argument Subcommands](https://github.com/Redempt/RedLib/wiki/Post-Argument-Subcommands)
