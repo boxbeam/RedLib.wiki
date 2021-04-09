@@ -38,8 +38,6 @@ public void teamChat(Player sender, String message, Team team) {
 
 You must always take all context arguments after all command arguments. You can use multiple context arguments in a single command by simply separating them with a space, then taking them in the same order you listed them in your command hook method. If `Team.getTeam(sender)` returns null, then the command hook method will not be called, and the player will be shown the `ContextProvider`'s error message instead.
 
-By default, there is one context provider included called `self`, which will reference the player who ran the command.
-
 Sometimes, though, you just want to make sure that a condition is true before the command can be run. An example is that you might want to ensure a player is within a certain area when running the command, or has a certain item in their inventory. However, you don't actually need to do anything with this data after ensuring its presence. If you wanted to ensure that the player is on a team, but don't need to do anything with the `Team` object, you can use the `assert` tag instead of `context` in your command file:
 
 ```
@@ -56,3 +54,14 @@ A helpful method for creating `ContextProvider`s which are mainly intended for a
 ```java
 ContextProvider.assertProvider("altitude", p -> p.getLocation().getY() > 100);
 ```
+
+The last way that context providers can be used is to supply default values for optional arguments. By default, there is one context provider included called `self`, which will reference the player who ran the command. This is only useful for this case:
+
+```
+give player:target?(context self) int:amount?(1) {
+	help Gives you the coolest item
+	hook give
+}
+```
+
+Here, the target will be assumed to be the command sender if it is not passed. If this command is run from console and the `target` argument is not supplied, console will be shown an error stating that it must be provided, since context providers can only be used for players.
