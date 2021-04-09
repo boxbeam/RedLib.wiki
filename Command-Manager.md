@@ -16,4 +16,4 @@ Read these wiki pages in order, as they guide you through Command Manager and al
 
 [Argument Subtypes](https://github.com/Redempt/RedLib/wiki/Argument-Subtypes)
 
-[Post Argument Subcommands](https://github.com/Redempt/RedLib/wiki/Post-Argument-Subcommands)
+[Post-Argument Subcommands](https://github.com/Redempt/RedLib/wiki/Post-Argument-Subcommands)
