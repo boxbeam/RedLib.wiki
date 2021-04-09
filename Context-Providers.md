@@ -19,7 +19,7 @@ new CommandParser(this.getResource("command.rdcml"))
 And once you've done that, you're ready to specify it in your command file:
 
 ```
-tchat string:message... {
+tchat string...:message {
 	help Sends a message to your team
 	user player
 	context team
