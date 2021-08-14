@@ -18,7 +18,14 @@ On its own, this really won't do anything. But it's important to note what all o
 The variables in question should be annotated with `@ConfigValue` with the value being the path to the config value they represent.
 
 ```java
-@ConfigValue("delay")
+@ConfigValue
+int delay = 5;
+```
+
+If the path in config differs from the variable name, you may specify it:
+
+```java
+@ConfigValue("delay-seconds")
 int delay = 5;
 ```
 
@@ -32,9 +39,9 @@ But sometimes you need to load configuration sections, too. ConfigManager can do
 @ConfigMappable
 public class Group {
 	
-	@ConfigValue("owner")
+	@ConfigValue
 	private UUID owner;
-	@ConfigValue("members")
+	@ConfigValue
 	private List<UUID> members = ConfigManager.list(UUID.class);
 	
 	//A constructor with no arguments is required
@@ -53,7 +60,7 @@ Note the default constructor - that is needed for Config Manager to initialize t
 And that's all we need, there's just one last step. In your main file again, you can add:
 
 ```java
-@ConfigValue("groups")
+@ConfigValue
 Map<String, Group> groups = ConfigManager.map(Group.class);
 
 @Override
@@ -68,12 +75,12 @@ Calling `ConfigManager.map` creates a `ConfigMap`, which extends `HashMap<String
 You can also map to other types as the key if they have associated converters, and you can map to plain types or other string-converted types. For example, you could map Materials to Integer like this:
 
 ```java
-@ConfigValue("value")
+@ConfigValue
 private Map<Material, Integer> value = ConfigManager.map(Material.class, Integer.class);
 
 @Override
 public void onEnable() {
-	new ConfigManager(this).addConverter(Material.class, Material::fromString, Material::toString).register(this).saveDefaults().load();
+	new ConfigManager(this).addConverter(Material.class, Material::valueOf, Material::toString).register(this).saveDefaults().load();
 }
 ```
 
@@ -110,9 +117,9 @@ public class Group {
 	
 	@ConfigPath
 	private String name;
-	@ConfigValue("owner")
+	@ConfigValue
 	private UUID owner;
-	@ConfigValue("members")
+	@ConfigValue
 	private List<UUID> members = ConfigManager.list(UUID.class);
 	
 	private Group() {}
