@@ -80,9 +80,11 @@ private Map<Material, Integer> value = ConfigManager.map(Material.class, Integer
 
 @Override
 public void onEnable() {
-	new ConfigManager(this).addConverter(Material.class, Material::valueOf, Material::toString).register(this).saveDefaults().load();
+	new ConfigManager(this).register(this).saveDefaults().load();
 }
 ```
+
+In this case, we don't actually need to supply a converter for `Material`, since it's an enum, and enums are implicitly converted using `valueOf` and `name` if no converter is given explicitly.
 
 Using `ConfigManager.map` on a type annotated with `@ConfigMappable` indicates that the entire configuration section at the given path should be loaded, with each entry being mapped to a config-mappable object where applicable. When you call load() on your ConfigManager, it will load all the entries from the group section into the Map. The section would look like this:
 
