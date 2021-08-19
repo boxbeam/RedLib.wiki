@@ -1,5 +1,7 @@
 The command file is a custom format parsed by `CommandParser`. The idea behind this is that much of what you end up writing code for to make your commands work is extremely repetitive and serves little purpose. So instead of having you write code to specify the behavior of the command, almost all of this is removed from your code and put into the command file as metadata.
 
+GitHub user Shuaiouke has graciously created an Intellij plugin which provides syntax highlighting and error checking for the RedLib command file, it can be found at https://github.com/Shuaiouke/RedLib-Command-File or in the Intellij marketplace under Redlib-Command-File.
+
 The format of the command file is simple: A command is like a code body, but with metadata instead of code.
 
 ```
