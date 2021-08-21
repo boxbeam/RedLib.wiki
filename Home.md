@@ -11,5 +11,3 @@ Here are the largest and most important parts of RedLib:
 [Custom Enchants](https://github.com/Redempt/RedLib/wiki/Custom-Enchants)
 
 [Regions and Protection](https://github.com/Redempt/RedLib/wiki/Regions-and-Protection)
-
-[Profiler](https://github.com/Redempt/RedLib/wiki/Profiler)
