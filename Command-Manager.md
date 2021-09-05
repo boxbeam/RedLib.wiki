@@ -2,6 +2,8 @@ The Command Manager is perhaps the most useful part of RedLib. It allows you to 
 
 Read these wiki pages in order, as they guide you through Command Manager and all of its features:
 
+For introductions/basic users:
+
 [Command File](https://github.com/Redempt/RedLib/wiki/Command-File)
 
 [Command Hooks](https://github.com/Redempt/RedLib/wiki/Command-Hooks)
@@ -9,6 +11,8 @@ Read these wiki pages in order, as they guide you through Command Manager and al
 [Command Arguments](https://github.com/Redempt/RedLib/wiki/Command-Arguments)
 
 [Custom Argument Types](https://github.com/Redempt/RedLib/wiki/Custom-Argument-Types)
+
+For advanced users:
 
 [Command Flags](https://github.com/Redempt/RedLib/wiki/Command-Flags)
 
