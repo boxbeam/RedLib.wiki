@@ -58,6 +58,8 @@ Now this command will hook into an annotated method with the hook `hookname`.
 
 Every command created in the command file automatically has an implicit subcommand called `help`, for showing the help message of its parent. To disable this, you can use the `nohelp` flag, which may be helpful for commands which send messages:
 
+If you have a command which has many children and you don't want them all to be shown in the help menu, you can also add the `hidesub` tag to a parent command.
+
 ```
 reply string...:message {
 	nohelp
