@@ -18,6 +18,8 @@ For advanced users:
 
 [Context Providers](https://github.com/Redempt/RedLib/wiki/Context-Providers)
 
+[Command Argument Constraints](https://github.com/Redempt/RedLib/wiki/Command-Argument-Constraints)
+
 [Argument Subtypes](https://github.com/Redempt/RedLib/wiki/Argument-Subtypes)
 
 [Post-Argument Subcommands](https://github.com/Redempt/RedLib/wiki/Post-Argument-Subcommands)
