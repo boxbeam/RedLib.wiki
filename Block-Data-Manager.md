@@ -20,8 +20,6 @@ You pass the constructor a path to the file where it will load all of its block 
 
 Once you have a BlockDataManager, you can use one of two methods to get a `DataBlock`, which is how you attach data to blocks. The first method is `getExisting(Block)`, which will return a `DataBlock` at that block, but only if it has data attached. The second method is `getDataBlock(Block)`, which will return the existing `DataBlock` at that block, or an empty one if it does not exist.
 
-Note that you cannot store any types that are not primitives or strings directly in DataBlocks, so please serialize them.
-
 With a `DataBlock`, you can attach data easily. Let's say you want to make a battery:
 
 ```java
@@ -38,5 +36,7 @@ if (db != null) {
 	int charge = db.getInt("charge");
 }
 ```
+
+Note that you cannot store any types that are not primitives or strings directly in DataBlocks, so please serialize them.
 
 And that's really all there is to it! You can attach any type that can normally be saved in YAML with Spigot, which includes lists, ItemStacks, and lists of ItemStacks.
