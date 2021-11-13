@@ -11,3 +11,5 @@ Here are the largest and most important parts of RedLib:
 [Custom Enchants](https://github.com/Redempt/RedLib/wiki/Custom-Enchants)
 
 [Regions and Protection](https://github.com/Redempt/RedLib/wiki/Regions-and-Protection)
+
+[Block Data Manager](https://github.com/Redempt/RedLib/wiki/Block-Data-Manager)
