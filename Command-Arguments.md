@@ -119,4 +119,4 @@ public void doSomething(CommandSender sender, int number, String text) {
 }
 ```
 
-There's more you can do with command arguments. Continue to reading Custom Argument Types for more.
+Now you know how to specify arguments for your commands, so that they can get much more specific in their purpose. However, the values that a command can take are often more complex than just strings, numbers, and players. To learn how to define your own types of command arguments with their own tab completions, read on to the (Custom Argument Types)[https://github.com/Redempt/RedLib/wiki/Custom-Argument-Types] page.
