@@ -1,71 +1,79 @@
-The command file is a custom format parsed by `CommandParser`. The idea behind this is that much of what you end up writing code for to make your commands work is extremely repetitive and serves little purpose. So instead of having you write code to specify the behavior of the command, almost all of this is removed from your code and put into the command file as metadata.
+It's well-known that writing commands the long way is a repetitive, verbose, and error-prone task. This is largely due to the conflation of command metadata and structure with implementation. When these two are not separated, the code can become very messy.
 
-GitHub user Shuaiouke has graciously created an Intellij plugin which provides syntax highlighting and error checking for the RedLib command file, it can be found at https://github.com/Shuaiouke/RedLib-Command-File or in the Intellij marketplace under Redlib-Command-File.
+The core idea of the RedCommands framework is keeping command structure and implementation separate. This means keeping the layout of your commands entirely separate from your code. Many other command libraries feature builder or annotation based command structures, but this still leaves the command structure intermingled with code.
 
-The format of the command file is simple: A command is like a code body, but with metadata instead of code.
+By removing this metadata from Java code entirely and putting it in its own file in a custom format, you can achieve much more with far more clarity and far less space. The rdcml file format is how you will be specifying how your commands should be used, along with plenty of metadata.
+
+The rdcml format has an intellij extension which provides syntax highlighting and error checking, which can be found at https://github.com/Shuaiouke/RedLib-Command-File or in the intellij marketplace under RedLib-Command-File.
+
+The format of the command file is simple: You begin with a command's name, followed by curly braces, much like a code block.
 
 ```
 commandname {
-	//Command info here
+	// Command info here
 }
 ```
 
-This is the basic structure of it. If you want to create child commands, you can do so like this:
+Inside that braces, you will be adding more metadata. For example, commands typically require a certain permission to run them. Within these braces, we can use "tags" to specify certain things about the command. The first of these tags that you will learn is the `permission` tag:
 
 ```
-basecommand {
-	//Base command info here
-	childcommand {
-		//Child command info here
+helloworld {
+	permission helloworld.use
+}
+```
+
+Here, we have created a command `/helloworld` which requires the `helloworld.use` permission to be run. But there's a lot more properties of a command that are often needed and can be specified in the command file.
+
+```
+name1,name2 {
+	permission example.use
+	help An example command
+	user player
+}
+```
+
+In this example, a few new concepts have been introduced. Firstly, you can specify multiple names separated by commas when defining a command to create aliases. This command can be run using `/name1` or `/name2`. It has a help message, which will be shown if the player uses it incorrectly or prompts for the help menu with `/name1 help`. If you want a command to not have this auto-generated help subcommand, you can use the `nohelp` tag in its body. This command also has the `user player` tag, so it can only be used by players, not console.
+
+But commands rarely exist in this simplistic form. Frequently, you will need subcommands. To specify a subcommand, all you need to do is add another command within the same block, similarly to nesting code bodies:
+
+```
+base {
+	help This is a base command!
+	child {
+		help This is a child command!
 	}
 }
 ```
 
-The resulting commands created from this structure would be `/basecommand` and `/basecommand childcommand`.
-
-You can add aliases to your commands separated by commas, like this:
+This child command can now be run like `/base child`. Similarly, you can define multiple different base (or child) commands with subsequent blocks:
 
 ```
-name1,name2 {
-	//This command can be run with either /name1 or /name2
+smite {
+	help Smites you with a lightning bolt
 }
-```
-
-Inside the command body, you put command tags. Tags specify information about the command, and it's the stuff you'd expect: Help messages, permissions, and who can use it (console/player).
-
-```
-commandname {
-	permission command.permission.name
-	help This is a help message
+spawn {
+	help Teleports you to the spawn of the world
 	user player
 }
-```
-
-This command will now only be runnable by players who have the permission `command.permission.name`. Its help message is `This is a help message`, and it can only be used by players.
-
-But this command doesn't actually do anything yet. Command Manager works by hooking into annotated methods in your code. You'll read more about that in the wiki page for Command Hooks, but for now, just know that in order for your command to execute any code, it needs the `hook` tag to be specified.
-
-```
-commandname {
-	permission command.permission.name
-	help This is a help message
-	user player
-	hook hookname
+coins {
+	info {
+		help Get info about the coins system
+	}
+	balance {
+		help Check your balance of coins
+	}
 }
 ```
 
-Now this command will hook into an annotated method with the hook `hookname`.
+This will create `/smite`, `/spawn`, `/coins`, `/coins info`, and `/coins balance` as commands.
 
-Every command created in the command file automatically has an implicit subcommand called `help`, for showing the help message of its parent. To disable this, you can use the `nohelp` flag, which may be helpful for commands which send messages:
-
-If you have a command which has many children and you don't want them all to be shown in the help menu, you can also add the `hidesub` tag to a parent command.
+Now, defining these commands is all well and good, but they won't actually do anything on their own. For them to be functional, we need to define a hook name and a method hook which will be called when the command is run. To do that, we first must define the `hook` tag:
 
 ```
-reply string...:message {
-	nohelp
-	hook reply
-	user player
+smite {
+	help Smites you
+	hook smite
 }
 ```
 
-That's all for the extremely basic functionality of command manager. Continue reading about Command Hooks from here.
+When registered, this command will now look for a method annotated with `@CommandHook("smite")` to run. To learn how to write and register command method hooks, read on to the [Command Hooks](https://github.com/Redempt/RedLib/wiki/Command-Hooks) page.
