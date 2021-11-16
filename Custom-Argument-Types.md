@@ -57,11 +57,9 @@ Additionally, if your custom type is an enum or you have a `Map<String, T>` for 
 ArgType<Material> materialType = ArgType.of("material", Material.class);
 ```
 
-Using this will create an ArgType named `material` for the `Material` enum, and it will already have tab completions.
+Using this will create an ArgType named `material` for the `Material` enum, and it will automatically tab-complete for all the elements of the enum. Likewise, you can call the same method with a `Map<String, T>` with `T` being the type returned by your ArgType, and it will automatically be able to tab-complete all keys in the map.
 
 ```java
 Map<String, Team> teamMap = new HashMap<>(); //Assume values are already populated in this map
 ArgType<Team> teamType = ArgType.of("team", teamMap);
 ```
-
-Similarly, you can pass a `Map<String, T>` and it will create an ArgType with tab completion for that as well.
