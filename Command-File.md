@@ -14,7 +14,7 @@ commandname {
 }
 ```
 
-Inside that braces, you will be adding more metadata. For example, commands typically require a certain permission to run them. Within these braces, we can use "tags" to specify certain things about the command. The first of these tags that you will learn is the `permission` tag:
+Inside the braces, you will be adding more metadata. For example, commands typically require a certain permission to run them. Within these braces, we can use "tags" to specify certain things about the command. The first of these tags that you will learn is the `permission` tag:
 
 ```
 helloworld {
