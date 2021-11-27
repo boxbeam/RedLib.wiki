@@ -7,7 +7,7 @@ private Map<UUID, Map<String, Location>> homes = new HashMap<>();
 
 @Override
 public void onEnable() {
-	ArgType<Location> homeType = ArgType.playerType.subType("home", (c, p, s) -> homes.get(p.getUniqueId()).get(s))
+	ArgType<Location> homeType = ArgType.getDefault("player").subType("home", (c, p, s) -> homes.get(p.getUniqueId()).get(s))
 			.tabStream((c, p, s) -> homes.getOrDefault(p.getUniqueId(), new HashMap<>()).keySet().stream());
 	
 	new CommandParser(getResource("command.txt")).setArgTypes(homeType).parse().register("test", this);
