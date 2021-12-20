@@ -64,9 +64,9 @@ blocks:
 '2': APPLE
 ...
 weights:
-	STONE: 1.0
-	COBBLESTONE: 2.0
-	APPLE: 0.5
+  STONE: 1.0
+  COBBLESTONE: 2.0
+  APPLE: 0.5
 ```
 
 You can create a collection or map of any type that the config manager knows how to handle. It can automatically handle all enum types using `Enum#valueOf` and `Enum#toString` for loading and saving respectively.
@@ -117,7 +117,7 @@ If you had a person named `John` who was 43 years old, it would look like this i
 
 ```yml
 John:
-	age: 43
+  age: 43
 ```
 
 And the fields would be populated accordingly. Now with Group defined, in your target class, you could do this:
