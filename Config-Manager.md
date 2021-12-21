@@ -59,9 +59,9 @@ These will be stored in config like this:
 
 ```yml
 blocks:
-'0': STONE
-'1': COBBLESTONE
-'2': APPLE
+- STONE
+- COBBLESTONE
+- APPLE
 ...
 weights:
   STONE: 1.0
