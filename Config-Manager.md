@@ -28,7 +28,7 @@ When you invoke the config manager, your target will act as the base of all conf
 ```java
 @Override
 public void onEnable() {
-	ConfigManager config = new ConfigManager(this).target(ConfigExample.class).saveDefaults().load();
+	ConfigManager config = ConfigManager.create(this).target(ConfigExample.class).saveDefaults().load();
 }
 ```
 
@@ -74,7 +74,7 @@ You can create a collection or map of any type that the config manager knows how
 You can also have it serialize more complex objects in config. You might want to store a group which has an owner and members. You would start by registering the UUID type so it can be stored in config:
 
 ```java
-new ConfigManager(this).addConverter(UUID.class, UUID::fromString, UUID::toString).target(ConfigExample.class).saveDefaults().load();
+ConfigManager.create(this).addConverter(UUID.class, UUID::fromString, UUID::toString).target(ConfigExample.class).saveDefaults().load();
 ```
 
 Calling `addConverter` tells the config manager how to handle the UUID type. We can now begin defining our Group class:
