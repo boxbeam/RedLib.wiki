@@ -44,6 +44,13 @@ num: 5
 
 And `5` will be loaded into the `num` field.
 
+You can also specify the path to the value in config manually by adding an annotation above the field:
+
+```java
+@ConfigName("some-value")
+public int num = 5;
+```
+
 Obviously, though, you often want to store much more complicated structures in config. You can easily store lists and maps:
 
 ```java
