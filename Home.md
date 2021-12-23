@@ -4,9 +4,11 @@ Here are the largest and most important parts of RedLib:
 
 [Command Manager](https://github.com/Redempt/RedLib/wiki/Command-Manager)
 
+[Config Manager](https://github.com/Redempt/RedLib/wiki/Config-Manager)
+
 [Multi-Block Structures](https://github.com/Redempt/RedLib/wiki/Multi-Block-Structures)
 
-[Config Manager](https://github.com/Redempt/RedLib/wiki/Config-Manager)
+[Inventory GUIs](https://github.com/Redempt/RedLib/wiki/InventoryGUI)
 
 [Custom Enchants](https://github.com/Redempt/RedLib/wiki/Custom-Enchants)
 
