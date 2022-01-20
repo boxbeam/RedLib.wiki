@@ -110,7 +110,7 @@ public class Group {
 }
 ```
 
-Since this class has the `@ConfigMappable` annotation, it can be automatically deserialized from config, and all non-transient fields will be populated. It must have a constructor with no arguments, so that the ConfigManager can instantiate it. It will then populate all the fields, and if the class has a method annotated with `@ConfigPostInit`, it will be run.
+Since this class has the `@ConfigMappable` annotation, it can be automatically deserialized from config, and all non-transient fields will be populated. It must have a constructor with no arguments, so that the ConfigManager can instantiate it. It will then populate all the fields, and if the class has a method annotated with `@ConfigPostInit`, it will be run. If you have a class which has subclasses that need to be saved in config, you must annotate it with `@ConfigSubclassable`. This will make all fields of that type store the exact type of the object, so the config manager knows how to convert back.
 
 The `@ConfigPath` annotation will be populated with the last element of the path to the object in config. For example, if the path is `groups.coolKids`, then the `name` field will be populated with `"coolKids"`. You can use any type which can be converted from a string for ConfigPath, so UUID or enum types would also be allowed here.
 
@@ -134,7 +134,5 @@ public static Map<String, Group> groups = new HashMap<>();
 ```
 
 This Map would be populated with groups in config, and each Group would also have its name from config populated.
-
-If you have a class which has subclasses that need to be saved in config, you must annotate it with `@ConfigSubclassable`. This will make all fields of that type store the exact type of the object, so the config manager knows how to convert back.
 
 That's about all there is to know about the config manager, the rest of it is just mixing and matching parts to create the structure you want in config to manage your data. For more info, read the documentation at https://redempt.dev/javadoc/com/github/Redempt/RedLib/redempt/redlib/config/package-summary.html.
