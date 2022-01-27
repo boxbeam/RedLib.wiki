@@ -7,7 +7,7 @@ private BlockDataManager manager;
 
 @Override
 public void onEnable() {
-	manager = new BlockDataManager(this.getDataFolder().toPath().resolve("blocks.db"));
+	manager = BlockDataManager.createAuto(this, this.getDataFolder().toPath().resolve("blocks.db"), true, true);
 }
 
 @Override
@@ -15,10 +15,9 @@ public void onDisable() {
 	manager.saveAndClose();
 }
 ```
+`createAuto` will use the version of your server to determine whether to use SQLite (for versions below 1.14) or PersistentDataContainer (for versions 1.14+). Calling `saveAndClose` on the manager will save to the database and close the connection, so put it in your `onDisable`. If you want to save on an interval, you should call `save()`.
 
-You pass the constructor a path to the file where it will load all of its block data (in SQLite). Calling `saveAndClose` on the manager will save to the database and close the connection, so put it in your `onDisable`. If you want to save on an interval, you should call `save()`.
-
-Once you have a BlockDataManager, you can use one of two methods to get a `DataBlock`, which is how you attach data to blocks. The first method is `getExisting(Block)`, which will return a `DataBlock` at that block, but only if it has data attached. The second method is `getDataBlock(Block)`, which will return the existing `DataBlock` at that block, or an empty one if it does not exist.
+Once you have a BlockDataManager, you can use one of two methods to get a `DataBlock`, which is how you attach data to blocks. The first method is `getDataBlock(Block)`, which will return a `DataBlock` at that block, creating an empty one if it doesn't exist. The second method is `getDataBlock(Block, boolean)`, which lets you specify whether to create a new one or return null if it's not already present.
 
 With a `DataBlock`, you can attach data easily. Let's say you want to make a battery:
 
@@ -37,6 +36,6 @@ if (db != null) {
 }
 ```
 
-Note that you cannot store any types that are not primitives or strings directly in DataBlocks, so please serialize them.
+Note that you cannot store any types that are not primitives, strings, JSONMaps, or JSONLists directly in DataBlocks, so please serialize them.
 
 And that's really all there is to it! You can attach any type that can normally be saved in YAML with Spigot, which includes lists, ItemStacks, and lists of ItemStacks.
