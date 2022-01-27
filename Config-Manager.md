@@ -51,12 +51,15 @@ You can also specify the path to the value in config manually by adding an annot
 public int num = 5;
 ```
 
-Obviously, though, you often want to store much more complicated structures in config. You can easily store lists and maps:
+Obviously, though, you often want to store much more complicated structures in config. You can easily store lists and maps, and add comments to config sections:
 
 ```java
 public class ConfigExample {
 
+	@Comment("A list of all blocks to allow to be placed in mines")
+	@Comment("Empty list will result in all blocks being allowed to be placed")
 	public static List<Material> blocks = new ArrayList<>();
+	@Comment("Map of block types to their weights to control how often they appear")
 	public static Map<Material, Double> weights = new HashMap<>();
 
 }
@@ -65,11 +68,14 @@ public class ConfigExample {
 These will be stored in config like this:
 
 ```yml
+# A list of all blocks to allow to be placed in mines
+# Empty list will result in all blocks being allowed to be placed
 blocks:
 - STONE
 - COBBLESTONE
 - APPLE
 ...
+# Map of block types to their weights to control how often they appear
 weights:
   STONE: 1.0
   COBBLESTONE: 2.0
