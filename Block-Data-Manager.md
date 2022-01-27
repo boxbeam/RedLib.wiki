@@ -38,4 +38,4 @@ if (db != null) {
 
 Note that you cannot store any types that are not primitives, strings, JSONMaps, or JSONLists directly in DataBlocks, so please serialize them.
 
-And that's really all there is to it! You can attach any type that can normally be saved in YAML with Spigot, which includes lists, ItemStacks, and lists of ItemStacks.
+And that's really all there is to it! For further reading on how to use the BlockDataManager, you can find the javadocs at https://redempt.dev/javadoc/com/github/Redempt/RedLib/redempt/redlib/blockdata/BlockDataManager.html.
