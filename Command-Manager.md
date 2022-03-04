@@ -23,3 +23,5 @@ For advanced users:
 [Argument Subtypes](https://github.com/Redempt/RedLib/wiki/Argument-Subtypes)
 
 [Post-Argument Subcommands](https://github.com/Redempt/RedLib/wiki/Post-Argument-Subcommands)
+
+[Command File Tags](https://github.com/Redempt/RedLib/wiki/Command-File-Tags)
