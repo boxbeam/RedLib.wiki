@@ -135,7 +135,7 @@ John:
 
 And the fields would be populated accordingly. Now with Group defined, in your target class, you could do this:
 
-```
+```java
 public static Map<String, Group> groups = new HashMap<>();
 ```
 
