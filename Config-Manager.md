@@ -141,4 +141,11 @@ public static Map<String, Group> groups = new HashMap<>();
 
 This Map would be populated with groups in config, and each Group would also have its name from config populated.
 
+For Kotlin users, the `@ConfigConstructor` annotation can allow you to use the config manager to construct data classes:
+
+```kotlin
+@ConfigMappable
+data class Person @ConfigConstructor constructor(val name: String, val age: Int) {}
+```
+
 That's about all there is to know about the config manager, the rest of it is just mixing and matching parts to create the structure you want in config to manage your data. For more info, read the documentation at https://redempt.dev/javadoc/com/github/Redempt/RedLib/redempt/redlib/config/package-summary.html.
