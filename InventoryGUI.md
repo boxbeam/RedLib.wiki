@@ -26,4 +26,19 @@ If you want players to be able to access certain slots of the inventory to place
 
 You can also add a listener for when an open slot is clicked with `setOnClickOpenSlot`, or manually destroy the InventoryGUI with `destroy()`.
 
-InventoryGUi is fairly basic and minimal, but covers almost every common use case easily.
+InventoryGUI is fairly basic and minimal, but covers almost every common use case easily.
+
+One thing slightly outside of the use case of the base InventoryGUI class, however, is paginated menus. You may want to have a list of non-interactive items, or a list of interactive buttons that can be placed into a menu. PaginationPanel makes this easy, allowing you to define a section of the GUI to be used to display elements. If you want to display a list of items, you could do it like this:
+
+```java
+InventoryGUI gui = new InventoryGUI(Bukkit.createInventory(null, 27, "Items"));
+PaginationPanel pages = new PaginationPanel(gui);
+pages.addSlots(0, 18); // Add the first two rows of the inventory to the paged panel.
+// You can also use addSlots(int x1, int y1, int x2, int y2) to define a rectangular area.
+pages.addButtons(myItemList); // Bring your own myItemList
+// Add buttons to navigate between pages
+ItemButton next = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK).setName("Next Page"), e -> pages.nextPage());
+ItemButton prev = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK).setName("Previous page", e -> pages.prevPage());
+gui.addButton(next, 18);
+gui.addButton(prev, 26);
+```
