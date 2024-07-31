@@ -35,10 +35,10 @@ InventoryGUI gui = new InventoryGUI(Bukkit.createInventory(null, 27, "Items"));
 PaginationPanel pages = new PaginationPanel(gui);
 pages.addSlots(0, 18); // Add the first two rows of the inventory to the paged panel.
 // You can also use addSlots(int x1, int y1, int x2, int y2) to define a rectangular area.
-pages.addButtons(myItemList); // Bring your own myItemList
+pages.addPagedItems(myItemList); // Bring your own myItemList
 // Add buttons to navigate between pages
 ItemButton next = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK).setName("Next Page"), e -> pages.nextPage());
-ItemButton prev = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK).setName("Previous page", e -> pages.prevPage());
+ItemButton prev = ItemButton.create(new ItemBuilder(Material.EMERALD_BLOCK).setName("Previous page"), e -> pages.prevPage());
 gui.addButton(next, 18);
 gui.addButton(prev, 26);
 ```
